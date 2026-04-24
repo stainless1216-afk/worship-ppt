@@ -815,7 +815,6 @@ function generatePPT(){
         if(s.ref) sl.addText(s.ref,{x:6.5,y:5.1,w:3.2,h:0.35,fontSize:cfg.rs,color:rc,bold:true,align:"right",fontFace:FONT,transparency:30});
       }
       else if(s.type==="title"||s.type==="closing"){
-        sl.addShape(pres.shapes.OVAL,{x:3.2,y:0.5,w:3.6,h:3.6,fill:{color:ac,transparency:90},line:{color:ac,transparency:100}});
         sl.addText(s.title,{x:0.5,y:1.85,w:9,h:1.4,fontSize:46,color:tc,bold:true,align:"center",fontFace:FONT,shadow:mkS()});
         if(s.body) sl.addText(s.body,{x:0.5,y:3.4,w:9,h:0.65,fontSize:17,color:ac,align:"center",fontFace:FONT});
         if(s.ref)  sl.addText(s.ref, {x:0.5,y:4.1,w:9,h:0.5, fontSize:13,color:ac,align:"center",fontFace:FONT});
@@ -826,7 +825,6 @@ function generatePPT(){
         lines.forEach(function(line,i){
           var col=i%2, row=Math.floor(i/2);
           var x=0.5+col*4.8, y=1.05+row*0.88;
-          sl.addShape(pres.shapes.OVAL,{x:x,y:y+0.06,w:0.48,h:0.48,fill:{color:ac,transparency:72},line:{color:ac,transparency:55}});
           sl.addText(String(i+1),{x:x,y:y+0.06,w:0.48,h:0.48,fontSize:13,color:th.bg1,bold:true,align:"center",valign:"middle",fontFace:FONT});
           sl.addText(line,{x:x+0.58,y:y,w:3.9,h:0.6,fontSize:16,color:tc,fontFace:FONT,valign:"middle"});
         });
@@ -840,8 +838,6 @@ function generatePPT(){
         if(s.ref) sl.addText(s.ref,{x:rp.x,y:rp.y,w:rp.w,h:rp.h,fontSize:cfg.rs,color:rc,bold:true,align:HALIGN[cfg.rp],valign:VALIGN[cfg.rp],fontFace:FONT});
       }
       else if(s.type==="sermon"){
-        sl.addShape(pres.shapes.RECTANGLE,{x:4.72,y:0.4,w:0.12,h:4.3,fill:{color:ac,transparency:85},line:{color:ac,transparency:100}});
-        sl.addShape(pres.shapes.RECTANGLE,{x:3.5,y:1.38,w:3.0,h:0.12,fill:{color:ac,transparency:85},line:{color:ac,transparency:100}});
         sl.addText("말씀",{x:0.5,y:0.28,w:3,h:0.48,fontSize:13,color:ac,fontFace:FONT});
         sl.addText(s.title||"",{x:0.4,y:1.78,w:9.2,h:1.35,fontSize:42,color:tc,bold:true,align:"center",fontFace:FONT,shadow:mkS()});
         if(s.ref) sl.addText(s.ref,{x:0.5,y:3.35,w:9,h:0.55,fontSize:17,color:ac,align:"center",fontFace:FONT});
@@ -851,22 +847,17 @@ function generatePPT(){
         var items=(s.body||"").split("\n").filter(function(l){return l.trim();});
         items.forEach(function(item,i){
           var y=1.05+i*1.32;
-          sl.addShape(pres.shapes.ROUNDED_RECTANGLE,{x:0.5,y:y,w:9.0,h:1.12,fill:{color:ac,transparency:87},line:{color:ac,transparency:55},rectRadius:0.08});
-          sl.addShape(pres.shapes.OVAL,{x:0.65,y:y+0.22,w:0.62,h:0.62,fill:{color:ac,transparency:55},line:{color:ac,transparency:100}});
           sl.addText(String(i+1),{x:0.65,y:y+0.22,w:0.62,h:0.62,fontSize:15,color:th.bg1,bold:true,align:"center",valign:"middle",fontFace:FONT});
           sl.addText(item,{x:1.4,y:y+0.05,w:7.9,h:0.98,fontSize:19,color:tc,fontFace:FONT,valign:"middle"});
         });
       }
       else {
         // praise, prayer, offering, benediction, bible_intro, creed_read, general
-        sl.addShape(pres.shapes.OVAL,{x:3.8,y:0.28,w:2.4,h:2.4,fill:{color:ac,transparency:84},line:{color:ac,transparency:68}});
-        var icons={prayer:"🙏",praise:"♪",offering:"🎁",benediction:"✦",bible_intro:"📖",creed_read:"📜"};
-        sl.addText(icons[s.type]||"✝",{x:3.8,y:0.28,w:2.4,h:2.4,fontSize:50,align:"center",valign:"middle",fontFace:FONT});
-        sl.addText(s.title||"",{x:0.5,y:2.82,w:9,h:0.98,fontSize:40,color:tc,bold:true,align:"center",fontFace:FONT,shadow:mkS()});
+                                sl.addText(s.title||"",{x:0.5,y:2.82,w:9,h:0.98,fontSize:40,color:tc,bold:true,align:"center",fontFace:FONT,shadow:mkS()});
         if(s.body&&s.type==="praise") sl.addText(s.body,{x:0.7,y:1.1,w:8.6,h:1.5,fontSize:cfg.fs,color:tc,fontFace:FONT,align:"center",valign:"middle",wrap:true});
         if(s.ref) sl.addText(s.ref,{x:0.5,y:3.9,w:9,h:0.58,fontSize:19,color:ac,align:"center",fontFace:FONT});
       }
-      sl.addText(wm,{x:6.5,y:5.1,w:3.2,h:0.35,fontSize:9,color:"A0A8B0",align:"right",fontFace:FONT,transparency:50});
+      
     });
 
     var fn=cn.replace(/\s+/g,"_")+".pptx";
